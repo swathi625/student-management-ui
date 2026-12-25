@@ -1,0 +1,73 @@
+<h2>
+  {{ selectedStudent ? 'Edit Student' : 'Register Student' }}
+</h2>
+
+<form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label for="fullName">Full Name:</label>
+    <input id="fullName" type="text" formControlName="fullName">
+
+    @if (studentForm.get('fullName')?.touched &&
+         studentForm.get('fullName')?.invalid) {
+      <p style="color: red;">
+        Full Name is required (minimum 2 characters).
+      </p>
+    }
+  </div>
+
+  <br>
+
+  <div>
+    <label for="email">Email:</label>
+    <input id="email" type="email" formControlName="email">
+
+    @if (studentForm.get('email')?.touched &&
+         studentForm.get('email')?.invalid) {
+      <p style="color: red;">
+        Enter a valid email address.
+      </p>
+    }
+  </div>
+
+  <br>
+
+  <div>
+    <label for="course">Course:</label>
+    <select id="course" formControlName="course">
+      <option value="">Select Course</option>
+      <option value="Java">Java</option>
+      <option value="Python">Python</option>
+      <option value="Angular">Angular</option>
+      <option value="Data Engineering">Data Engineering</option>
+    </select>
+
+    @if (studentForm.get('course')?.touched &&
+         studentForm.get('course')?.invalid) {
+      <p style="color: red;">
+        Please select a course.
+      </p>
+    }
+  </div>
+
+  <br>
+
+  <div>
+    <label for="age">Age:</label>
+    <input id="age" type="number" formControlName="age">
+
+    @if (studentForm.get('age')?.touched &&
+         studentForm.get('age')?.invalid) {
+      <p style="color: red;">
+        Age must be between 16 and 100.
+      </p>
+    }
+  </div>
+
+  <br>
+
+  <button type="submit">
+  {{ selectedStudent ? 'Update Student' : 'Add Student' }}
+</button>
+
+</form>

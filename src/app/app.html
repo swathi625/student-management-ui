@@ -1,0 +1,20 @@
+<div class="container">
+
+  <h1>Student Management System</h1>
+
+  <p>Manage student records using Angular</p>
+
+  <hr>
+
+  <app-student-form
+    [selectedStudent]="selectedStudent"
+    (studentAdded)="refreshStudents()">
+  </app-student-form>
+
+  <hr>
+
+  <app-student-list
+    (editStudent)="onEditStudent($event)">
+  </app-student-list>
+
+</div>
