@@ -1,59 +1,102 @@
-# StudentManagementUi
+# 🎓 CampusTrack – Student Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+## 📌 Project Overview
 
-## Development server
+CampusTrack is a Student Management System developed using Angular. It helps users manage student information through a simple and user-friendly interface.
 
-To start a local development server, run:
+This project helped me learn and practise Angular frontend development.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Angular | Frontend Development |
+| TypeScript | Application Logic |
+| HTML | Web Page Structure |
+| CSS | Web Page Design |
+| Node.js | Development Environment |
+| npm | Package Management |
+| Git & GitHub | Version Control |
+
+## 📅 Angular Frontend Development
+
+**Date:** 25 December 2026
+
+**Status:** Completed
+
+### Features Developed
+
+1. **Dashboard** – Displays student information and statistics.
+2. **Student Directory** – Displays the list of students.
+3. **Student Registration** – Allows users to add new student details.
+4. **Student Profile** – Displays individual student information.
+5. **Edit Student** – Allows users to update student details.
+6. **Delete Student** – Allows users to delete student records.
+7. **Search and Filter** – Helps users find student information.
+8. **Form Validation** – Checks the entered student details.
+
+### Concepts Learned
+
+- Angular components
+- TypeScript
+- Angular services
+- Dependency injection
+- Reactive forms
+- Form validation
+- Angular routing
+- HTML and CSS
+
+### Form Validation
+
+| Field | Validation |
+|---|---|
+| Name | Required, minimum 3 characters |
+| Email | Required, valid email |
+| Course | Required |
+| Age | Between 16 and 100 |
+
+### Application Routes
+
+| Route | Page |
+|---|---|
+| `/overview` | Dashboard |
+| `/directory` | Student Directory |
+| `/registration` | Student Registration |
+| `/` | Dashboard |
+
+### Commands Used
+
+**Start the application:**
 
 ```bash
-ng serve
+ng serve --port 4201
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+**Run tests:**
 
 ```bash
-ng generate component component-name
+ng test --watch=false --browsers=ChromeHeadless
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+**Create production build:**
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Current Limitations
 
-## Running unit tests
+- Student details are stored temporarily in memory.
+- Data will be lost after refreshing the browser.
+- Backend connection is not available yet.
+- Database connection is not implemented.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 🔗 GitHub Repository
 
-```bash
-ng test
-```
+https://github.com/swathi625/student-management-ui
 
-## Running end-to-end tests
+## 🎯 Learning Outcome
 
-For end-to-end (e2e) testing, run:
+Through this project, I learned how to create an Angular application, design web pages, manage student records, create forms and perform basic operations.
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+This project helped me improve my frontend development skills and understand how a web application works.
