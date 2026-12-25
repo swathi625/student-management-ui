@@ -91,9 +91,6 @@ ng build
 - Backend connection is not available yet.
 - Database connection is not implemented.
 
-## 🔗 GitHub Repository
-
-https://github.com/swathi625/student-management-ui
 
 ## 🎯 Learning Outcome
 
