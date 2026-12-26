@@ -1,3 +1,4 @@
+
 import {
   Component,
   EventEmitter,
@@ -17,7 +18,7 @@ import {
 } from '@angular/forms';
 
 import { Student } from '../../models/student';
-import { StudentService } from '../../services/student';
+import { StudentService } from '../../student.service';
 
 @Component({
   selector: 'app-student-form',
@@ -42,7 +43,7 @@ export class StudentForm implements OnChanges {
       fullName: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],
       course: ['', Validators.required],
-      age: ['', [Validators.required, Validators.min(16), Validators.max(100)]]
+      age: ['', [Validators.required, Validators.min(1), Validators.max(100)]]
     });
   }
 
@@ -66,21 +67,34 @@ export class StudentForm implements OnChanges {
 
     if (this.selectedStudent) {
 
-      this.studentService.updateStudent({
-        ...studentData,
-        id: this.selectedStudent.id
+      this.studentService.updateStudent(
+        this.selectedStudent.id,
+        studentData
+      ).subscribe({
+        next: () => {
+          alert('Student updated successfully!');
+          this.studentForm.reset();
+          this.studentAdded.emit();
+        },
+        error: (error) => {
+          console.error(error);
+          alert('Error updating student!');
+        }
       });
-
-      alert('Student updated successfully!');
 
     } else {
 
-      this.studentService.addStudent(studentData);
-
-      alert('Student added successfully!');
+      this.studentService.addStudent(studentData).subscribe({
+        next: () => {
+          alert('Student added successfully!');
+          this.studentForm.reset();
+          this.studentAdded.emit();
+        },
+        error: (error) => {
+          console.error(error);
+          alert('Error adding student!');
+        }
+      });
     }
-
-    this.studentForm.reset();
-    this.studentAdded.emit();
   }
 }

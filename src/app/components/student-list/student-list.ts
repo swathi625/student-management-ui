@@ -1,3 +1,4 @@
+
 import {
   Component,
   EventEmitter,
@@ -7,7 +8,7 @@ import {
 
 import { FormsModule } from '@angular/forms';
 import { Student } from '../../models/student';
-import { StudentService } from '../../services/student';
+import { StudentService } from '../../student.service';
 
 @Component({
   selector: 'app-student-list',
@@ -31,16 +32,28 @@ export class StudentList implements OnInit {
   }
 
   loadStudents(): void {
-    this.students = this.studentService.getStudents();
-    this.searchStudents();
+    this.studentService.getStudents().subscribe({
+      next: (data) => {
+        this.students = data;
+        this.searchStudents();
+      },
+      error: (error) => {
+        console.error('Error loading students:', error);
+      }
+    });
   }
 
   searchStudents(): void {
-    if (!this.searchText.trim()) {
+    const search = this.searchText.toLowerCase().trim();
+
+    if (!search) {
       this.filteredStudents = [...this.students];
     } else {
-      this.filteredStudents =
-        this.studentService.searchStudents(this.searchText);
+      this.filteredStudents = this.students.filter(student =>
+        student.fullName.toLowerCase().includes(search) ||
+        student.email.toLowerCase().includes(search) ||
+        student.course.toLowerCase().includes(search)
+      );
     }
   }
 
@@ -50,8 +63,14 @@ export class StudentList implements OnInit {
 
   deleteStudent(id: number): void {
     if (confirm('Are you sure you want to delete this student?')) {
-      this.studentService.deleteStudent(id);
-      this.loadStudents();
+      this.studentService.deleteStudent(id).subscribe({
+        next: () => {
+          this.loadStudents();
+        },
+        error: (error) => {
+          console.error('Error deleting student:', error);
+        }
+      });
     }
   }
 }
